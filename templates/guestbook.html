@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lascia un messaggio - 4CTLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="sky-layer" aria-hidden="true"></div>
+  <div class="terrain-layer" aria-hidden="true"></div>
+
+  <header class="hero chunk">
+    <nav class="top-nav" aria-label="Navigazione">
+      <a href="{{ url_for('index') }}" class="nav-link">Release</a>
+      <a href="{{ url_for('gallery') }}" class="nav-link">Galleria</a>
+      <a href="{{ url_for('guestbook') }}" class="nav-link active">Lascia un messaggio</a>
+    </nav>
+
+    <p class="world-seed">GUESTBOOK INSTANCE: BLOCK-TALKS</p>
+    <h1>Lascia un messaggio</h1>
+    <p class="subtitle">Spazio dedicato ai messaggi finali: qui la classe lascia saluti, battute e feedback in formato blocchi persistenti.</p>
+  </header>
+
+  <main class="guestbook-layout">
+    <section class="panel chunk notes-panel guestbook-panel">
+      <div class="panel-title">📦 Cassa dei blocchi</div>
+
+      <form id="noteForm" class="note-form">
+        <label for="author">Nome o nickname</label>
+        <input id="author" name="author" maxlength="30" placeholder="es. Steve, Alex, Creeper...">
+
+        <label for="message">Messaggio</label>
+        <textarea id="message" name="message" maxlength="280" rows="4" placeholder="Lascia qui il tuo blocco finale..."></textarea>
+
+        <button type="submit">Piazza blocco</button>
+      </form>
+
+      <p id="formStatus" class="form-status" aria-live="polite"></p>
+
+      <div class="note-actions">
+        <button id="exportBtn" type="button" class="secondary">Esporta note</button>
+      </div>
+
+      <div id="notesList" class="notes-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Modalita: Guestbook persistente</span>
+    <span>Storage: SQLite locale</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

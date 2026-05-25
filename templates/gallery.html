@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galleria Finale - 4CTLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="sky-layer" aria-hidden="true"></div>
+  <div class="terrain-layer" aria-hidden="true"></div>
+
+  <header class="hero chunk">
+    <nav class="top-nav" aria-label="Navigazione">
+      <a href="{{ url_for('index') }}" class="nav-link">Release</a>
+      <a href="{{ url_for('gallery') }}" class="nav-link active">Galleria</a>
+      <a href="{{ url_for('guestbook') }}" class="nav-link">Lascia un messaggio</a>
+    </nav>
+
+    <p class="world-seed">PHOTO PACK: CLASSROOM MEMORY</p>
+    <h1>Galleria Finale</h1>
+    <p class="subtitle">Screenshot mentali dell'anno: uploada una foto e una didascalia corta.</p>
+  </header>
+
+  <main class="gallery-layout">
+    <section class="panel chunk gallery-upload-panel">
+      <div class="panel-title">📦 Upload nuovo blocco immagine</div>
+
+      <form class="note-form" method="post" action="{{ url_for('gallery_upload') }}" enctype="multipart/form-data">
+        <label for="uploader">Nome o nickname</label>
+        <input id="uploader" name="uploader" maxlength="30" placeholder="es. Alex" />
+
+        <label for="caption">Didascalia (max 140)</label>
+        <input id="caption" name="caption" maxlength="140" placeholder="es. Ultimo giorno di laboratorio" />
+
+        <label for="photo">File immagine</label>
+        <input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/jpg,image/gif,image/webp" required />
+
+        <button type="submit">Carica in galleria</button>
+      </form>
+
+      <div class="webcam-box">
+        <label>Webcam snapshot</label>
+
+        <label for="cameraSelect">Camera selezionata</label>
+        <select id="cameraSelect"></select>
+        <p class="camera-help">Premi "Avvia webcam" per autorizzare la camera e vedere la lista dispositivi.</p>
+
+        <video id="webcamPreview" autoplay playsinline muted></video>
+        <canvas id="webcamCanvas" class="hidden-canvas"></canvas>
+
+        <div class="webcam-actions">
+          <button id="startWebcamBtn" type="button" class="secondary">Avvia webcam</button>
+          <button id="captureWebcamBtn" type="button">Scatta</button>
+          <button id="uploadWebcamBtn" type="button" class="danger">Carica scatto</button>
+        </div>
+
+        <p id="webcamStatus" class="form-status">Webcam inattiva.</p>
+      </div>
+
+      <p class="form-status" data-state="{{ 'error' if status in ['missing-file', 'invalid-type', 'upload-error', 'db-error', 'delete-error', 'photo-not-found'] else 'ok' }}">
+        {% if status == 'uploaded' %}
+          Upload completato.
+        {% elif status == 'deleted' %}
+          Foto eliminata dalla galleria.
+        {% elif status == 'missing-file' %}
+          Nessun file selezionato.
+        {% elif status == 'invalid-type' %}
+          Formato non supportato. Usa PNG, JPG, GIF o WEBP.
+        {% elif status == 'upload-error' %}
+          Errore durante upload o salvataggio su database.
+        {% elif status == 'photo-not-found' %}
+          Foto non trovata o gia eliminata.
+        {% elif status == 'delete-error' %}
+          Errore durante eliminazione foto.
+        {% elif status == 'db-error' %}
+          Errore database durante caricamento galleria.
+        {% else %}
+          Ogni foto viene mostrata in card stile blocco.
+        {% endif %}
+      </p>
+    </section>
+
+    <section class="panel chunk gallery-grid-panel">
+      <div class="panel-title">🖼️ Blocchi foto della classe</div>
+
+      {% if photos %}
+        <div class="gallery-grid">
+          {% for photo in photos %}
+            <article class="gallery-card">
+              <img
+                src="{{ url_for('uploaded_file', filename=photo.filename) }}"
+                alt="Foto caricata da {{ photo.uploader }}"
+                loading="lazy"
+                class="gallery-photo"
+                data-fullscreen="true"
+              />
+              <div class="gallery-meta">
+                <strong>{{ photo.uploader }}</strong>
+                <span>{{ photo.created_at }}</span>
+              </div>
+              <p>{{ photo.caption or 'Nessuna didascalia' }}</p>
+              <div class="gallery-actions">
+                <a href="{{ url_for('uploaded_file', filename=photo.filename) }}" download="{{ photo.filename }}" class="btn-link secondary">Scarica foto</a>
+              </div>
+              <form method="post" action="{{ url_for('gallery_delete', photo_id=photo.id) }}" class="gallery-delete-form" onsubmit="return confirm('Eliminare questa foto dalla galleria?');">
+                <button type="submit" class="danger">Elimina foto</button>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty">Nessuna foto ancora caricata. La prima screenshot-story aspetta te.</div>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Texture pack: classroom memories</span>
+    <span>Storage: SQLite + file locali</span>
+  </footer>
+
+  <div id="photoModal" class="photo-modal" aria-hidden="true">
+    <button id="closePhotoModalBtn" class="photo-modal-close" type="button">Chiudi</button>
+    <img id="photoModalImage" alt="Anteprima fullscreen" />
+  </div>
+
+  <script src="{{ url_for('static', filename='gallery.js') }}"></script>
+</body>
+</html>
