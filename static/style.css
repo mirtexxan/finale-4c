@@ -707,3 +707,246 @@ body.at-page-end .stream-section .stream-actions {
     width: calc(100% - 14px);
   }
 }
+
+@media (max-width: 768px) {
+  body.has-stream {
+    padding-bottom: 220px;
+  }
+
+  .terrain-layer {
+    height: 112px;
+  }
+
+  .hero {
+    margin-top: 12px;
+    padding: 16px 12px 14px;
+    max-width: calc(100% - 12px);
+  }
+
+  .top-nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    font-size: 0.5rem;
+    padding: 7px 8px;
+  }
+
+  .world-seed {
+    font-size: 0.72rem;
+  }
+
+  h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(0.95rem, 5.8vw, 1.4rem);
+    line-height: 1.45;
+  }
+
+  .subtitle {
+    max-width: 100%;
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .hud {
+    margin-top: 12px;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .hud span {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .layout,
+  .release-layout,
+  .guestbook-layout,
+  .gallery-layout {
+    max-width: 100%;
+    padding: 12px 8px 148px;
+    gap: 12px;
+  }
+
+  .panel-title {
+    padding: 10px 10px;
+    font-size: 0.58rem;
+    line-height: 1.45;
+  }
+
+  .markdown-body {
+    padding: 12px;
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .markdown-body h1 {
+    font-size: 0.88rem;
+  }
+
+  .markdown-body h2 {
+    font-size: 0.7rem;
+    margin-top: 16px;
+    padding: 8px 9px;
+  }
+
+  .notes-panel .muted,
+  .form-status,
+  .note p,
+  .empty,
+  .stream-description,
+  .stream-item,
+  .camera-help {
+    font-size: 1rem;
+  }
+
+  .note-form,
+  .note-actions,
+  .notes-list,
+  .webcam-box,
+  .gallery-grid,
+  .gallery-delete-form,
+  .gallery-actions {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .note-form {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 0.5rem;
+    line-height: 1.45;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 8px;
+    font-size: 1.05rem;
+  }
+
+  input[type="file"] {
+    font-size: 0.95rem;
+  }
+
+  input[type="file"]::file-selector-button,
+  input[type="file"]::-webkit-file-upload-button,
+  button,
+  .btn-link {
+    font-size: 0.48rem;
+    padding: 8px 9px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .gallery-meta {
+    font-size: 0.44rem;
+  }
+
+  .gallery-card p {
+    font-size: 1rem;
+  }
+
+  .footer {
+    max-width: calc(100% - 12px);
+    padding: 0 8px 12px;
+    font-size: 0.45rem;
+    gap: 8px;
+  }
+
+  .stream-section {
+    width: calc(100% - 8px);
+    bottom: 4px;
+  }
+
+  .message-stream {
+    margin: 8px;
+  }
+
+  .message-stream-track {
+    gap: 16px;
+    padding: 8px 0;
+    animation-duration: 24s;
+  }
+}
+
+@media (max-width: 420px) {
+  body.has-stream {
+    padding-bottom: 205px;
+  }
+
+  .hero {
+    padding: 12px 10px;
+    margin-top: 8px;
+  }
+
+  .layout,
+  .release-layout,
+  .guestbook-layout,
+  .gallery-layout {
+    padding: 10px 6px 140px;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: clamp(0.86rem, 6vw, 1.08rem);
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+  }
+
+  .hud span {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .panel-title {
+    font-size: 0.5rem;
+  }
+
+  .markdown-body {
+    padding: 10px;
+    font-size: 1.02rem;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 0.95rem;
+  }
+
+  button,
+  .btn-link,
+  input[type="file"]::file-selector-button,
+  input[type="file"]::-webkit-file-upload-button {
+    font-size: 0.44rem;
+  }
+
+  .form-status,
+  .note p,
+  .empty,
+  .stream-item {
+    font-size: 0.92rem;
+  }
+
+  .footer {
+    font-size: 0.4rem;
+    padding-bottom: 10px;
+  }
+}
