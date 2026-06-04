@@ -36,14 +36,6 @@ htmlcov/
 # Vercel and local deployment artifacts
 .vercel/
 
-# Local SQLite database
-*.sqlite3
-*.db
-
-# User-uploaded gallery files
-static/uploads/*
-!static/uploads/.gitkeep
-
 # OS files
 .DS_Store
 Thumbs.db

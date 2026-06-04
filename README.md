@@ -116,6 +116,8 @@ python app.py
 
 - Home release: http://127.0.0.1:5000
 - Galleria: http://127.0.0.1:5000/gallery
-- Storage note: SQLite (classroom_notes.sqlite3)
-- Storage foto: file locali + metadata su SQLite
-- Deploy Vercel: supportato, con persistenza temporanea su filesystem serverless
+- Storage note: Vercel Blob, una nota = un blob JSON
+- Storage foto: immagine pubblica + metadata JSON su Blob
+- Deploy Vercel: supportato, persistenza su Blob anche senza filesystem locale
+- Locale: copia `.env.example` in `.env` e inserisci `BLOB_READ_WRITE_TOKEN` oppure `VERCEL_BLOB_READ_WRITE_TOKEN`
+- Token: lo generi dal tuo store Vercel Blob nel dashboard Vercel, poi lo incolli nella variabile env

@@ -20,7 +20,6 @@
       <a href="{{ url_for('guestbook') }}" class="nav-link">Lascia un messaggio</a>
     </nav>
 
-    <p class="world-seed">PHOTO PACK: CLASSROOM MEMORY</p>
     <h1>Galleria Finale</h1>
     <p class="subtitle">Screenshot mentali dell'anno: uploada una foto e una didascalia corta.</p>
   </header>
@@ -61,7 +60,7 @@
         <p id="webcamStatus" class="form-status">Webcam inattiva.</p>
       </div>
 
-      <p class="form-status" data-state="{{ 'error' if status in ['missing-file', 'invalid-type', 'upload-error', 'db-error', 'delete-error', 'photo-not-found'] else 'ok' }}">
+      <p class="form-status" data-state="{{ 'error' if status in ['missing-file', 'invalid-type', 'upload-error', 'storage-error', 'delete-error', 'photo-not-found'] else 'ok' }}">
         {% if status == 'uploaded' %}
           Upload completato.
         {% elif status == 'deleted' %}
@@ -71,13 +70,13 @@
         {% elif status == 'invalid-type' %}
           Formato non supportato. Usa PNG, JPG, GIF o WEBP.
         {% elif status == 'upload-error' %}
-          Errore durante upload o salvataggio su database.
+          Errore durante upload o salvataggio su Blob.
         {% elif status == 'photo-not-found' %}
           Foto non trovata o gia eliminata.
         {% elif status == 'delete-error' %}
           Errore durante eliminazione foto.
-        {% elif status == 'db-error' %}
-          Errore database durante caricamento galleria.
+        {% elif status == 'storage-error' %}
+          Errore storage durante caricamento galleria.
         {% else %}
           Ogni foto viene mostrata in card stile blocco.
         {% endif %}
@@ -92,7 +91,7 @@
           {% for photo in photos %}
             <article class="gallery-card">
               <img
-                src="{{ url_for('uploaded_file', filename=photo.filename) }}"
+                src="{{ photo.image_url }}"
                 alt="Foto caricata da {{ photo.uploader }}"
                 loading="lazy"
                 class="gallery-photo"
@@ -104,7 +103,7 @@
               </div>
               <p>{{ photo.caption or 'Nessuna didascalia' }}</p>
               <div class="gallery-actions">
-                <a href="{{ url_for('uploaded_file', filename=photo.filename) }}" download="{{ photo.filename }}" class="btn-link secondary">Scarica foto</a>
+                <a href="{{ photo.download_url }}" download="{{ photo.filename }}" class="btn-link secondary">Scarica foto</a>
               </div>
               <form method="post" action="{{ url_for('gallery_delete', photo_id=photo.id) }}" class="gallery-delete-form" onsubmit="return confirm('Eliminare questa foto dalla galleria?');">
                 <button type="submit" class="danger">Elimina foto</button>
@@ -120,7 +119,7 @@
 
   <footer class="footer">
     <span>Texture pack: classroom memories</span>
-    <span>Storage: SQLite + file locali</span>
+    <span>Storage: Vercel Blob</span>
   </footer>
 
   <div id="photoModal" class="photo-modal" aria-hidden="true">

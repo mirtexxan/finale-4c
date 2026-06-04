@@ -8,6 +8,16 @@ const formStatus = document.querySelector("#formStatus");
 let cachedNotes = [];
 const BLOCK_ICONS = ["🧱", "⛏️", "🪨", "🪵", "💎", "🌿", "🔥", "🧭"];
 
+function hashString(value) {
+  let hash = 0;
+
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
+  }
+
+  return hash;
+}
+
 async function fetchNotes() {
   const response = await fetch("/api/notes", {
     method: "GET",
@@ -80,7 +90,7 @@ function renderNotes() {
 
   notesList.innerHTML = notes
     .map((note) => {
-      const iconIndex = Math.abs(Number(note.id) || 0) % BLOCK_ICONS.length;
+      const iconIndex = hashString(String(note.id || note.created_at || note.author || "0")) % BLOCK_ICONS.length;
       const noteIcon = BLOCK_ICONS[iconIndex];
 
       return `
@@ -93,7 +103,7 @@ function renderNotes() {
           <span>${escapeHtml(note.created_at)}</span>
         </div>
         <p>${escapeHtml(note.message)}</p>
-        <button class="danger note-delete" type="button" data-id="${note.id}" aria-label="Elimina nota di ${escapeHtml(note.author || "Anonimo")}">
+        <button class="danger note-delete" type="button" data-id="${escapeHtml(String(note.id))}" aria-label="Elimina nota di ${escapeHtml(note.author || "Anonimo")}">
           Elimina nota
         </button>
       </article>
@@ -132,12 +142,12 @@ notesList.addEventListener("click", async (event) => {
     return;
   }
 
-  const noteId = Number(target.dataset.id);
+  const noteId = target.dataset.id;
   if (!noteId) return;
 
   try {
     await deleteNote(noteId);
-    cachedNotes = cachedNotes.filter((note) => note.id !== noteId);
+    cachedNotes = cachedNotes.filter((note) => String(note.id) !== noteId);
     renderNotes();
     setStatus("Nota eliminata.");
   } catch (error) {
@@ -164,7 +174,7 @@ async function init() {
   try {
     cachedNotes = await fetchNotes();
     renderNotes();
-    setStatus("Bacheca sincronizzata con il database.");
+    setStatus("Bacheca sincronizzata con Vercel Blob.");
   } catch (error) {
     setStatus(`Errore caricamento note: ${error.message || "server non raggiungibile"}`, true);
     notesList.innerHTML = '<div class="empty">La bacheca non risponde. Controlla il server Flask.</div>';

@@ -20,7 +20,6 @@
       <a href="{{ url_for('guestbook') }}" class="nav-link">Lascia un messaggio</a>
     </nav>
 
-    <p class="world-seed">SEED: 4CTLC-FINAL-WORLD</p>
     <h1>Release Notes finali</h1>
     <p class="subtitle">Modalita classe cooperativa: ultima patch e changelog finale della 4CTLC.</p>
 
@@ -42,6 +41,18 @@
     </section>
   </main>
 
+  <section id="homeGalleryStrip" class="home-gallery-strip chunk" aria-label="Anteprima galleria">
+    <div class="home-gallery-head">
+      <span>🖼️ Dalla galleria</span>
+      <a href="{{ url_for('gallery') }}" class="btn-link secondary">Apri galleria</a>
+    </div>
+    <div class="home-gallery-stream" aria-live="off">
+      <div id="homeGalleryTrack" class="home-gallery-track">
+        <span class="home-gallery-empty">Caricamento immagini...</span>
+      </div>
+    </div>
+  </section>
+
   <section class="stream-section chunk">
     <div class="panel-title">🧾 Flusso messaggi casuali</div>
     <p class="stream-description">La bacheca messaggi della classe: qui sotto vedi messaggi casuali in tempo reale, sempre visibili mentre scorri la pagina.</p>
@@ -57,7 +68,7 @@
 
   <footer class="footer">
     <span>Versione mondo: 1.0.0 classroom edition</span>
-    <span>Salvataggio: SQLite locale</span>
+    <span>Salvataggio: Vercel Blob</span>
   </footer>
 
   <script src="{{ url_for('static', filename='index.js') }}"></script>
